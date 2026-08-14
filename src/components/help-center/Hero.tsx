@@ -75,7 +75,7 @@ export default function Hero() {
             </div>
           </div>
 
-        
+
         </div>
 
         {/* Right */}
@@ -103,7 +103,7 @@ export default function Hero() {
             </p>
           </div>
 
-        
+
         </div>
       </div>
     </section>
