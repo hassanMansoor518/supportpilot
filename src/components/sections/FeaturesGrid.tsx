@@ -1,6 +1,7 @@
 "use client"
+
 import React from "react"
-import { FileText, Code2, MessageSquare, UserPlus, BarChart3, Users } from "lucide-react"
+import { FileText, Code2, MessageSquare, UserPlus, BarChart3 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/src/components/ui/card"
 import { motion } from "framer-motion"
 
@@ -36,23 +37,22 @@ export function FeaturesGrid() {
       title: "Analytics & Insights",
       description: "Track performance, user behavior, and get powerful insights.",
     },
-
   ]
 
   return (
-    <section className="py-15">
+    <section className="py-10 sm:py-16 overflow-hidden">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16 relative"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 relative"
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/10 blur-[100px] rounded-full pointer-events-none mix-blend-screen" />
-          <p className="text-primary font-bold text-[0.85rem] tracking-[0.2em] uppercase mb-4">POWERFUL FEATURES</p>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-6">Everything you need to deliver <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">amazing support</span></h2>
-          <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto relative z-10">All the tools you need to build, train, and deploy an AI chatbot that perfectly understands your business context.</p>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[600px] h-[300px] bg-primary/10 blur-[100px] rounded-full pointer-events-none mix-blend-screen" />
+          <p className="text-primary font-bold text-xs sm:text-[0.85rem] tracking-[0.2em] uppercase mb-3 sm:mb-4">POWERFUL FEATURES</p>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-4 sm:mb-6">Everything you need to deliver <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">amazing support</span></h2>
+          <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto relative z-10">All the tools you need to build, train, and deploy an AI chatbot that perfectly understands your business context.</p>
         </motion.div>
 
         <motion.div
@@ -62,7 +62,7 @@ export function FeaturesGrid() {
           variants={{
             visible: { transition: { staggerChildren: 0.1 } }
           }}
-          className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10"
         >
           {features.map((feature, i) => (
             <motion.div

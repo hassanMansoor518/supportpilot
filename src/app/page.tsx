@@ -12,7 +12,7 @@ import { Footer } from "@/src/components/sections/Footer"
 
 export default function Home() {
   return (
-    <div className="max-w-[1440px] mx-auto px-6 lg:px-10 xl:px-12 min-h-screen bg-background font-sans dark text-foreground">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-12 min-h-screen bg-background font-sans dark text-foreground overflow-x-hidden">
       <Navbar />
       <main>
         <Hero />

@@ -3,17 +3,17 @@ import { BotMessageSquare } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="py-12 border-t border-border/50 bg-background text-sm">
+    <footer className="py-8 sm:py-12 border-t border-border/50 bg-background text-xs sm:text-sm">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-8 mb-8 sm:mb-12">
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <BotMessageSquare className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl tracking-tight">ChatEmbed</span>
+              <span className="font-bold text-lg sm:text-xl tracking-tight">SupportPilot</span>
             </div>
-            <p className="text-muted-foreground mb-6 max-w-xs">
+            <p className="text-muted-foreground mb-6 max-w-xs text-xs sm:text-sm">
               The ultimate AI customer support platform. Train your chatbot with your data and embed it anywhere.
             </p>
             <div className="flex gap-4 text-muted-foreground">
@@ -30,8 +30,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Product</h4>
-            <ul className="space-y-3 text-muted-foreground">
+            <h4 className="font-semibold mb-3 sm:mb-4 text-foreground text-xs sm:text-sm">Product</h4>
+            <ul className="space-y-2 sm:space-y-3 text-muted-foreground text-xs sm:text-sm">
               <li><a href="#" className="hover:text-foreground">Features</a></li>
               <li><a href="#" className="hover:text-foreground">Integrations</a></li>
               <li><a href="#" className="hover:text-foreground">Pricing</a></li>
@@ -41,8 +41,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Company</h4>
-            <ul className="space-y-3 text-muted-foreground">
+            <h4 className="font-semibold mb-3 sm:mb-4 text-foreground text-xs sm:text-sm">Company</h4>
+            <ul className="space-y-2 sm:space-y-3 text-muted-foreground text-xs sm:text-sm">
               <li><a href="#" className="hover:text-foreground">About Us</a></li>
               <li><a href="#" className="hover:text-foreground">Careers</a></li>
               <li><a href="#" className="hover:text-foreground">Blog</a></li>
@@ -52,8 +52,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
-            <ul className="space-y-3 text-muted-foreground">
+            <h4 className="font-semibold mb-3 sm:mb-4 text-foreground text-xs sm:text-sm">Legal</h4>
+            <ul className="space-y-2 sm:space-y-3 text-muted-foreground text-xs sm:text-sm">
               <li><a href="#" className="hover:text-foreground">Privacy Policy</a></li>
               <li><a href="#" className="hover:text-foreground">Terms of Service</a></li>
               <li><a href="#" className="hover:text-foreground">Cookie Policy</a></li>
@@ -62,8 +62,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border/50 text-muted-foreground flex flex-col md:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} ChatEmbed Inc. All rights reserved.</p>
+        <div className="pt-6 sm:pt-8 border-t border-border/50 text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-center sm:text-left">
+          <p>© {new Date().getFullYear()} SupportPilot Inc. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-500"></span>
             All systems operational

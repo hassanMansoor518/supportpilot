@@ -32,7 +32,7 @@ export default function BotIllustration() {
     };
 
     return (
-        <div className="relative mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center sm:max-w-[360px] lg:max-w-[420px]">
+        <div className="relative mx-auto flex aspect-square w-full max-w-[260px] xs:max-w-[300px] sm:max-w-[360px] lg:max-w-[420px] items-center justify-center">
             {/* Background Glow */}
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,_rgba(167,139,250,0.25)_0%,_rgba(109,74,255,0.12)_40%,_transparent_70%)] blur-3xl" />
             <div className="absolute left-0 top-6 h-32 w-32 rounded-full bg-fuchsia-200/30 blur-3xl" />
@@ -41,7 +41,7 @@ export default function BotIllustration() {
             <motion.div
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="relative scale-[0.8] sm:scale-100 origin-center"
+                className="relative scale-[0.7] xs:scale-[0.8] sm:scale-100 origin-center"
             >
                 {/* Antenna */}
                
@@ -151,7 +151,7 @@ export default function BotIllustration() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6, scale: 0.9 }}
                         transition={{ duration: 0.3 }}
-                        className="absolute -top-20 right-0 z-30 rounded-full border border-violet-200/80 bg-gradient-to-br from-white to-violet-50/40 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-[0_12px_28px_rgba(109,74,255,0.15)] backdrop-blur-sm"
+                        className="absolute -top-16 sm:-top-20 right-0 z-30 rounded-full border border-violet-200/80 bg-gradient-to-br from-white to-violet-50/40 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-700 shadow-[0_12px_28px_rgba(109,74,255,0.15)] backdrop-blur-sm"
                     >
                         {messages[activeMessage]}
                     </motion.div>
