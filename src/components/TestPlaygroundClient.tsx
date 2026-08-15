@@ -113,7 +113,7 @@ function BotMessageContent({ content }: { content: string }) {
         index += 1;
       }
       elements.push(
-        <div key={`table-${index}`} className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
+        <div key={`table-${index}`} className="mt-3 overflow-x-auto rounded-2xl border border-slate-200">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <tbody className="divide-y divide-slate-100 bg-white/80">
               {rows.map((row, rowIndex) => (
@@ -217,6 +217,7 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
   const [selectedBot, setSelectedBot] = useState<any>(null);
   const [isBotDropdownOpen, setIsBotDropdownOpen] = useState(false);
   const [isLoadingBots, setIsLoadingBots] = useState(true);
+  const [activeMobileTab, setActiveMobileTab] = useState<"chat" | "settings">("chat");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const messageIdRef = useRef(0);
@@ -386,29 +387,58 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
   }
 
   return (
-    <div className="flex flex-col h-full ">
+    <div className="flex flex-col h-full">
       {/* ── Page Header ── */}
 
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-5">
-        <div className="mt-3 flex gap-5 items-center">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-4 sm:mb-5 gap-3 sm:gap-0">
+        <div className="mt-1 sm:mt-3 flex gap-3 sm:gap-5 items-center">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Test Playground</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">Test Playground</h1>
+            <p className="mt-1 text-xs sm:text-sm text-slate-500">
               Validate your chatbot experience in a polished workspace before launch.
             </p>
           </div>
         </div>
-        <button className="flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 mt-4 sm:mr-6 text-sm font-medium text-indigo-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-100 w-full sm:w-auto justify-center">
+        <button className="flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 sm:px-4 py-2 mt-2 sm:mt-4 sm:mr-6 text-xs sm:text-sm font-medium text-indigo-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-100 w-full sm:w-auto justify-center">
           View Full Logs
           <ExternalLink size={14} />
         </button>
       </div>
 
+      {/* ── Mobile Tab Navigation (visible only on < lg screens) ── */}
+      <div className="flex lg:hidden items-center p-1 bg-slate-100/90 rounded-xl mb-4 border border-slate-200/70">
+        <button
+          type="button"
+          onClick={() => setActiveMobileTab("chat")}
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
+            activeMobileTab === "chat"
+              ? "bg-white text-indigo-600 shadow-sm"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <Bot size={15} />
+          Playground Chat
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveMobileTab("settings")}
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
+            activeMobileTab === "settings"
+              ? "bg-white text-indigo-600 shadow-sm"
+              : "text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <Cpu size={15} />
+          Bot Settings & Tips
+        </button>
+      </div>
+
       <div className="flex flex-col lg:flex-row min-h-0 flex-1 gap-5 overflow-y-auto lg:overflow-hidden pb-4 lg:pb-0">
-        <div className="flex min-h-[500px] lg:min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white/85 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 px-4 sm:px-6 py-4 gap-4">
+        {/* ── LEFT: Chat Container ── */}
+        <div className={`${activeMobileTab === "chat" ? "flex" : "hidden lg:flex"} min-h-[460px] sm:min-h-[500px] lg:min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white/85 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 gap-3 sm:gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-200 flex-shrink-0">
+              <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-200 flex-shrink-0">
                 <Bot size={20} className="text-white" />
               </div>
               <div>
@@ -437,7 +467,7 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
             </button>
           </div>
 
-          <div className="flex-1 space-y-6 overflow-y-auto scrollbar-hide px-6 py-6">
+          <div className="flex-1 space-y-5 sm:space-y-6 overflow-y-auto scrollbar-hide px-3.5 sm:px-6 py-4 sm:py-6">
             {isLoadingHistory && (
               <div className="flex h-32 items-center justify-center gap-2 text-sm text-slate-400">
                 <Loader2 size={18} className="animate-spin" />
@@ -464,14 +494,14 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
               messages.map((msg) => (
                 <div key={msg.id} style={{ animation: "fadeIn 240ms ease-out" }}>
                   {msg.role === "user" ? (
-                    <div className="flex flex-col items-end gap-2">
+                    <div className="flex flex-col items-end gap-1.5 sm:gap-2">
                       <div className="flex items-center gap-2 text-xs text-slate-400">
                         <span>You</span>
                         <span>•</span>
                         <span>{msg.time}</span>
                       </div>
-                      <div className="flex max-w-[85%] sm:max-w-[72%] items-end gap-3">
-                        <div className="rounded-[20px] rounded-br-[6px] bg-gradient-to-br from-indigo-600 to-violet-600 px-4 py-3 text-sm font-medium text-white shadow-[0_16px_35px_rgba(99,102,241,0.25)]">
+                      <div className="flex max-w-[88%] sm:max-w-[72%] items-end gap-2 sm:gap-3">
+                        <div className="rounded-[20px] rounded-br-[6px] bg-gradient-to-br from-indigo-600 to-violet-600 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm font-medium text-white shadow-[0_16px_35px_rgba(99,102,241,0.25)] break-words overflow-hidden">
                           {msg.content}
                         </div>
                         <div className="hidden sm:flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-slate-100 shadow-sm">
@@ -487,46 +517,46 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
                       </div>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-start gap-2">
+                    <div className="flex flex-col items-start gap-1.5 sm:gap-2">
                       <div className="flex items-center gap-2 text-xs text-slate-400">
                         <span className="font-medium text-slate-500">SupportPilot Bot</span>
                         <span>•</span>
                         <span>{msg.time}</span>
                       </div>
-                      <div className="flex max-w-[90%] sm:max-w-[74%] items-start gap-2 sm:gap-3">
+                      <div className="flex max-w-[92%] sm:max-w-[74%] items-start gap-2 sm:gap-3">
                         <div className="hidden sm:flex mt-1 h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-violet-100 shadow-sm ring-1 ring-indigo-100">
                           <Bot size={18} className="text-indigo-600" />
                         </div>
-                        <div className="group relative rounded-[20px] rounded-bl-[6px] sm:rounded-bl-[6px] border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_16px_35px_rgba(15,23,42,0.06)]">
+                        <div className="group relative rounded-[20px] rounded-bl-[6px] sm:rounded-bl-[6px] border border-slate-200/80 bg-white px-3.5 sm:px-4 py-3 sm:py-3.5 shadow-[0_16px_35px_rgba(15,23,42,0.06)] min-w-0">
                           <BotMessageContent content={msg.content} />
                           {msg.source === "knowledge_base" && (
-                            <div className="mt-3 flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
+                            <div className="mt-3 flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-indigo-600 w-fit">
                               <BookOpen size={10} />
                               Knowledge Base
                             </div>
                           )}
-                          <div className="absolute -right-2 top-3 flex items-center gap-1 rounded-full border border-slate-200 bg-white/90 p-1 opacity-0 shadow-sm transition-all duration-200 group-hover:opacity-100">
-                            <button className="rounded-full p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Copy message">
+                          <div className="absolute -right-1 sm:-right-2 -top-3 sm:top-3 flex items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 shadow-sm transition-all duration-200">
+                            <button className="rounded-full p-1 sm:p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Copy message">
                               <Copy size={13} />
                             </button>
-                            <button className="rounded-full p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Regenerate response">
+                            <button className="rounded-full p-1 sm:p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Regenerate response">
                               <RotateCcw size={13} />
                             </button>
-                            <button className="rounded-full p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Like response">
+                            <button className="rounded-full p-1 sm:p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Like response">
                               <ThumbsUp size={13} />
                             </button>
-                            <button className="rounded-full p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Dislike response">
+                            <button className="rounded-full p-1 sm:p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-indigo-600" aria-label="Dislike response">
                               <ThumbsDown size={13} />
                             </button>
                           </div>
                         </div>
                       </div>
-                      <div className="ml-13 flex flex-wrap gap-2">
+                      <div className="ml-0 sm:ml-13 flex flex-wrap gap-1.5 sm:gap-2">
                         {SUGGESTED_REPLIES.map((reply) => (
                           <button
                             key={reply}
                             onClick={() => sendMessage(reply)}
-                            className="rounded-full border border-violet-200 bg-violet-50/70 px-3 py-1.5 text-[12px] font-medium text-violet-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet-100 hover:shadow-md"
+                            className="rounded-full border border-violet-200 bg-violet-50/70 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-[12px] font-medium text-violet-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet-100 hover:shadow-md"
                           >
                             {reply}
                           </button>
@@ -555,8 +585,8 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="border-t border-slate-100 bg-white/70 px-6 py-4 backdrop-blur">
-            <div className="rounded-[24px] border border-slate-200/80 bg-white p-3 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all duration-200 focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-100">
+          <div className="border-t border-slate-100 bg-white/70 px-3.5 sm:px-6 py-3 sm:py-4 backdrop-blur">
+            <div className="rounded-[24px] border border-slate-200/80 bg-white p-2.5 sm:p-3 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all duration-200 focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-100">
               <div className="flex items-end gap-2">
 
                 <div className="flex-1">
@@ -567,28 +597,28 @@ export default function TestPlaygroundClient({ ownerId }: { ownerId?: string }) 
                     onKeyDown={handleKeyDown}
                     placeholder="Ask anything about your support bot..."
                     rows={1}
-                    className="w-full resize-none overflow-hidden bg-transparent py-2.5 text-[0.95rem] text-slate-700 placeholder:text-slate-400 outline-none"
+                    className="w-full resize-none overflow-hidden bg-transparent py-2 sm:py-2.5 text-sm sm:text-[0.95rem] text-slate-700 placeholder:text-slate-400 outline-none"
                   />
                 </div>
 
                 <button
                   onClick={() => sendMessage(input)}
                   disabled={!input.trim() || isTyping}
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:from-indigo-300 disabled:to-violet-300"
+                  className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:from-indigo-300 disabled:to-violet-300 flex-shrink-0"
                 >
-                  <Send size={16} />
+                  <Send size={15} className="sm:w-4 sm:h-4" />
                 </button>
               </div>
-              <div className="mt-2 flex items-center justify-between px-1">
-                <p className="text-xs text-slate-400">Press Enter to send</p>
-                <p className="text-xs font-medium text-indigo-600">AI response ready</p>
+              <div className="mt-1.5 sm:mt-2 flex items-center justify-between px-1">
+                <p className="text-[11px] sm:text-xs text-slate-400">Press Enter to send</p>
+                <p className="text-[11px] sm:text-xs font-medium text-indigo-600">AI response ready</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* ── RIGHT: Settings Panel ── */}
-        <div className="w-full lg:w-[310px] h-auto lg:h-full flex flex-col gap-5 overflow-visible lg:overflow-y-auto scrollbar-hide px-1 pb-6 mt-4 lg:mt-0">
+        <div className={`${activeMobileTab === "settings" ? "flex" : "hidden lg:flex"} w-full lg:w-[310px] h-auto lg:h-full flex-col gap-5 overflow-visible lg:overflow-y-auto scrollbar-hide px-1 pb-6 mt-2 lg:mt-0`}>
           {/* Header */}
 
           <div>
@@ -930,7 +960,10 @@ mb-2
                 QUICK_QUESTIONS.map((q) => (
                   <button
                     key={q}
-                    onClick={() => sendMessage(q)}
+                    onClick={() => {
+                      sendMessage(q);
+                      setActiveMobileTab("chat");
+                    }}
                     className="
 w-full
 text-left
