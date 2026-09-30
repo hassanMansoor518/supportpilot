@@ -1,65 +1,62 @@
 "use client"
+
 import React from "react"
 import { motion } from "framer-motion"
 import {
   Hexagon,
-  Triangle,
-  Circle,
-  Square,
-  Star,
-  Box,
+  Layers,
+  Zap,
+  Globe,
   Shield,
+  Cpu,
+  Boxes
 } from "lucide-react"
 
 export function TrustedBy() {
-  const logos = [
-    { icon: <Hexagon className="w-6 h-6" />, name: "Acme Corp" },
-    { icon: <Triangle className="w-6 h-6" />, name: "Penta" },
-    { icon: <Circle className="w-6 h-6" />, name: "Quotient" },
-    { icon: <Square className="w-6 h-6" />, name: "Zenith" },
-    { icon: <Star className="w-6 h-6" />, name: "Snapy" },
-    { icon: <Box className="w-6 h-6" />, name: "Proline" },
-    { icon: <Shield className="w-6 h-6" />, name: "Martino" },
+  const brands = [
+    { name: "Acme Enterprise", icon: Hexagon, color: "text-indigo-400" },
+    { name: "Veloce SaaS", icon: Zap, color: "text-amber-400" },
+    { name: "CloudScale HQ", icon: Layers, color: "text-sky-400" },
+    { name: "Global Commerce", icon: Globe, color: "text-emerald-400" },
+    { name: "Sentinel Security", icon: Shield, color: "text-violet-400" },
+    { name: "Quantum Systems", icon: Cpu, color: "text-rose-400" },
+    { name: "Modular Labs", icon: Boxes, color: "text-cyan-400" },
   ]
 
   return (
-    <section className="py-10">
-      <div className="container mx-auto px-4">
-        <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-8">
-          Trusted by 2,000+ businesses worldwide
+    <section className="py-12 border-y border-white/[0.04] bg-[#090c15]/60 overflow-hidden relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+          Powering 2,500,000+ autonomous support conversations for high-growth companies
         </p>
       </div>
 
-      <div className="relative overflow-hidden">
-        {/* Fade Left */}
-        <div className="absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-background to-transparent" />
-
-        {/* Fade Right */}
-        <div className="absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-background to-transparent" />
+      <div className="relative w-full overflow-hidden">
+        {/* Left Gradient Mask */}
+        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#07090e] to-transparent z-10 pointer-events-none" />
+        
+        {/* Right Gradient Mask */}
+        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#07090e] to-transparent z-10 pointer-events-none" />
 
         <motion.div
-          className="flex w-max gap-16"
-          animate={{
-            x: ["0%", "-50%"],
-          }}
-          transition={{
-            duration: 22,
-            ease: "linear",
-            repeat: Infinity,
-          }}
+          className="flex w-max gap-12 sm:gap-16 items-center"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 25, ease: "linear", repeat: Infinity }}
         >
-          {[...logos, ...logos].map((logo, index) => (
-            <div
-              key={index}
-              className="flex items-center gap-3 whitespace-nowrap rounded-xl px-5 py-3 text-muted-foreground transition-all duration-300 hover:text-foreground hover:scale-105"
-            >
-              <div className="text-primary">{logo.icon}</div>
-
-              <span className="text-lg font-semibold">
-                {logo.name}
-              </span>
-            </div>
-          ))}
+          {[...brands, ...brands].map((b, idx) => {
+            const IconComp = b.icon
+            return (
+              <div
+                key={idx}
+                className="flex items-center gap-2.5 px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-colors duration-300 opacity-70 hover:opacity-100 group cursor-default"
+              >
+                <IconComp className={`w-5 h-5 ${b.color} group-hover:scale-110 transition-transform`} />
+                <span className="text-sm font-semibold tracking-tight text-slate-300 group-hover:text-white">
+                  {b.name}
+                </span>
+              </div>
+            )
+          })}
         </motion.div>
       </div>
     </section>

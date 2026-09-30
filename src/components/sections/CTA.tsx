@@ -1,40 +1,76 @@
-import React from "react"
-import Link from "next/link"
-import { Button } from "@/src/components/ui/button"
-import { BotMessageSquare } from "lucide-react"
+"use client"
+
+import React, { useState } from "react"
+import { useRouter } from "next/navigation"
+import { Bot, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react"
 
 export function CTA() {
+  const router = useRouter()
+  const [email, setEmail] = useState("")
+
+  const handleStart = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (email) {
+      router.push(`/register?email=${encodeURIComponent(email)}`)
+    } else {
+      router.push("/register")
+    }
+  }
+
   return (
-    <section className="py-12 sm:py-24">
-      <div className="container mx-auto px-4">
-        <div className="relative rounded-2xl sm:rounded-3xl bg-primary overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary to-purple-600" />
+    <section className="py-20 md:py-28 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-3xl bg-gradient-to-br from-indigo-900/60 via-[#0d1326] to-[#07090e] border border-indigo-500/30 p-8 sm:p-14 lg:p-20 shadow-[0_0_80px_rgba(99,102,241,0.2)] overflow-hidden">
+          {/* Ambient Glows */}
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-indigo-500/20 blur-[130px] rounded-full pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none" />
 
-          {/* Decorative Pattern */}
-          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
-
-          <div className="relative p-6 sm:p-12 md:p-16 lg:p-20 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 text-white text-center md:text-left">
-            <div className="max-w-xl">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-4 sm:mb-6 mx-auto md:mx-0">
-                <BotMessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-3 sm:mb-4">Ready to transform your customer support?</h2>
-              <p className="text-white/80 text-xs sm:text-base md:text-lg">Join thousands of businesses using SupportPilot to deliver amazing support experiences.</p>
+          <div className="relative z-10 max-w-3xl mx-auto text-center">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center mx-auto mb-6 shadow-inner">
+              <Bot className="w-7 h-7 text-indigo-400" />
             </div>
 
-            <div className="w-full md:w-auto shrink-0 flex flex-col gap-3 sm:gap-4 items-center md:items-start">
-              <div className="flex flex-col sm:flex-row gap-2 w-full max-w-md">
-                <input type="email" placeholder="Enter your email address" className="flex-1 rounded-lg px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 w-full" />
-                <Link href="/register" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white shadow-lg whitespace-nowrap text-xs sm:text-sm py-2.5 sm:py-3">Start Free Now &rarr;</Button>
-                </Link>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              Ready to Deflect 89% of Support Tickets Today?
+            </h2>
+            <p className="text-base sm:text-lg text-slate-300 mb-8 max-w-xl mx-auto leading-relaxed">
+              Join thousands of forward-thinking teams delivering instantaneous, 24/7 AI-powered support.
+            </p>
+
+            {/* Email Quick-Start Form */}
+            <form
+              onSubmit={handleStart}
+              className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your work email..."
+                className="flex-1 px-4 py-3.5 rounded-xl bg-[#07090e]/80 border border-white/20 text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm shadow-inner"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(99,102,241,0.5)] transition-all flex items-center justify-center gap-2 shrink-0 group cursor-pointer"
+              >
+                Start Free Trial
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </form>
+
+            {/* Badges */}
+            <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>7-Day Free Trial</span>
               </div>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-4 text-[11px] sm:text-xs text-white/70">
-                <span>No credit card required</span>
-                <span className="hidden sm:inline">&middot;</span>
-                <span>2 Min Setup</span>
-                <span className="hidden sm:inline">&middot;</span>
-                <span>7 Days Free Trial</span>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>No Credit Card Required</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-indigo-400" />
+                <span>Instant Setup</span>
               </div>
             </div>
           </div>

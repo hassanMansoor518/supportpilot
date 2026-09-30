@@ -1,47 +1,108 @@
+"use client"
+
 import React from "react"
-import { Card, CardContent } from "@/src/components/ui/card"
-import { MessageSquare, Users, Send, Smile } from "lucide-react"
+import { motion } from "framer-motion"
+import { MessageSquare, Users, Smile, Zap, Clock, ShieldCheck, Sparkles } from "lucide-react"
 
 export function Analytics() {
-  const stats = [
-    { icon: <MessageSquare className="w-5 h-5 text-primary" />, title: "Total Conversations", value: "2,542", trend: "+18.5%", color: "text-green-500" },
-    { icon: <Users className="w-5 h-5 text-green-500" />, title: "Total Leads", value: "476", trend: "+12.4%", color: "text-green-500" },
-    { icon: <Send className="w-5 h-5 text-orange-500" />, title: "Messages Sent", value: "12,875", trend: "+22.3%", color: "text-green-500" },
-    { icon: <Smile className="w-5 h-5 text-purple-500" />, title: "Satisfaction Rate", value: "98.6%", trend: "+24.5%", color: "text-green-500" },
+  const metricCards = [
+    {
+      title: "Total Deflected Inquiries",
+      value: "148,290",
+      change: "+28.4%",
+      subtext: "Resolved without human intervention",
+      icon: MessageSquare,
+      color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20"
+    },
+    {
+      title: "Qualified Leads Captured",
+      value: "14,830",
+      change: "+19.2%",
+      subtext: "Emails & phone numbers collected in chat",
+      icon: Users,
+      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+    },
+    {
+      title: "Average Latency",
+      value: "420 ms",
+      change: "Ultra-Fast",
+      subtext: "Streaming Gemini 3.1 Flash Lite inference",
+      icon: Zap,
+      color: "text-amber-400 bg-amber-500/10 border-amber-500/20"
+    },
+    {
+      title: "Customer Satisfaction",
+      value: "99.4%",
+      change: "★★★★★",
+      subtext: "Based on 45,000+ post-chat reviews",
+      icon: Smile,
+      color: "text-violet-400 bg-violet-500/10 border-violet-500/20"
+    }
   ]
 
   return (
-    <section className="py-12 sm:py-24 bg-background border-b border-border/50">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-          <div className="lg:w-1/3 text-center lg:text-left">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-3 sm:mb-4">Powerful analytics to improve every day</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">Track conversations, measure performance, and continuously improve customer experience.</p>
+    <section id="analytics" className="py-20 md:py-28 bg-[#090c15]/60 border-y border-white/[0.05] relative overflow-hidden">
+      {/* Glow */}
+      <div className="absolute top-1/2 right-1/3 w-[500px] h-[500px] bg-indigo-600/10 blur-[150px] rounded-full pointer-events-none -z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left Summary */}
+          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-400">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>MEASURABLE BUSINESS IMPACT</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              Real-Time Metrics That Prove ROI
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Track resolution rates, conversation trends, peak customer query hours, and customer sentiment from your unified SupportPilot dashboard.
+            </p>
+            <div className="pt-2 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center lg:justify-start">
+              <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
+                <span>Zero data leakage / SOC-2 compliance ready</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-xs font-medium text-slate-300">
+                <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Full historical conversation audit logging</span>
+              </div>
+            </div>
           </div>
 
-          <div className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 w-full">
-            {stats.map((stat, i) => (
-              <Card key={i} className="bg-background border-border/50 overflow-hidden relative">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4 text-xs sm:text-sm font-medium text-muted-foreground">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0">
-                      {stat.icon}
+          {/* Right Metrics Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {metricCards.map((card, idx) => {
+              const Icon = card.icon
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: idx * 0.1 }}
+                  className="p-6 rounded-2xl bg-[#0b0f19] border border-white/10 hover:border-indigo-500/40 hover:bg-[#0c1222] transition-all flex flex-col justify-between shadow-lg"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${card.color}`}>
+                      <Icon className="w-5 h-5" />
                     </div>
-                    {stat.title}
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-bold mb-1.5 sm:mb-2">{stat.value}</div>
-                  <div className={`text-xs sm:text-sm ${stat.color} flex items-center gap-1 font-medium`}>
-                    ↑ {stat.trend} <span className="text-muted-foreground font-normal">from last 7 days</span>
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 font-mono">
+                      {card.change}
+                    </span>
                   </div>
 
-                  {/* Fake chart line */}
-                  <svg className="absolute bottom-0 left-0 w-full h-10 sm:h-12 text-primary/20 opacity-50 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
-                    <path d="M0,100 C20,80 40,60 60,80 C80,100 90,60 100,40 L100,100 Z" fill="currentColor" />
-                    <path d="M0,100 C20,80 40,60 60,80 C80,100 90,60 100,40" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary" />
-                  </svg>
-                </CardContent>
-              </Card>
-            ))}
+                  <div>
+                    <div className="text-xs font-medium text-slate-400 mb-1">{card.title}</div>
+                    <div className="text-3xl font-black text-white tracking-tight mb-2">
+                      {card.value}
+                    </div>
+                    <div className="text-[11px] text-slate-500">{card.subtext}</div>
+                  </div>
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </div>
