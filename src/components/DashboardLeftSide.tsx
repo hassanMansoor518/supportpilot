@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Bot, ChevronDown, ChevronUp, Calendar, Crown, ArrowRight, CircleHelp } from "lucide-react";
+import { Bot, ChevronDown, ChevronUp, Calendar, Crown, ArrowRight, CircleHelp, MessageCircle } from "lucide-react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,17 +15,24 @@ export default function DashboardLeftSide() {
   const { overview, isLoading: isBillingLoading } = useBilling();
   const { usage, isLoading: isUsageLoading } = useUsage();
   const [isBillingOpen, setIsBillingOpen] = React.useState(pathname.includes("/dashboard/billing"));
+  const [isWhatsAppOpen, setIsWhatsAppOpen] = React.useState<boolean>(
+    pathname.includes("/dashboard/whatsapp-agents") || true
+  );
 
   const isLinkActive = (path: string) => {
     return pathname === path;
   };
 
   const isBillingActive = pathname.includes("/dashboard/billing");
+  const isWhatsAppActive = pathname.includes("/dashboard/whatsapp-agents");
 
-  // Keep billing expanded if user navigates to a billing page
+  // Keep groups expanded if user navigates
   React.useEffect(() => {
     if (pathname.includes("/dashboard/billing")) {
       setIsBillingOpen(true);
+    }
+    if (pathname.includes("/dashboard/whatsapp-agents")) {
+      setIsWhatsAppOpen(true);
     }
     // Auto-close sidebar on mobile when path changes
     setIsOpen(false);
@@ -115,6 +122,72 @@ export default function DashboardLeftSide() {
                   Integrate Your Bot
                 </Link>
               </div>
+            </div>
+
+            {/* WhatsApp AI Agents Section */}
+            <div className="flex flex-col">
+              <button
+                onClick={() => setIsWhatsAppOpen(!isWhatsAppOpen)}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors cursor-pointer ${isWhatsAppActive
+                  ? "text-indigo-600 bg-indigo-50/40 font-semibold"
+                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="text-emerald-600">
+                    <MessageCircle size={18} />
+                  </div>
+                  <span className="text-sm font-semibold">WhatsApp AI Agents</span>
+                </div>
+                {isWhatsAppOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+
+              {isWhatsAppOpen && (
+                <div className="ml-6 mt-1 flex flex-col relative before:absolute before:left-2.5 before:top-0 before:bottom-2 before:w-[1px] before:bg-gray-200">
+                  <Link
+                    href="/dashboard/whatsapp-agents"
+                    className={`w-full text-left pl-7 py-2 text-sm font-medium rounded-lg mb-1 relative z-10 block transition-colors ${isLinkActive("/dashboard/whatsapp-agents")
+                      ? "text-indigo-600 bg-indigo-50"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                      }`}
+                  >
+                    Agents Fleet
+                  </Link>
+
+                  <Link
+                    href="/dashboard/whatsapp-agents/create"
+                    className={`w-full text-left pl-7 py-2 text-sm font-medium rounded-lg mb-1 relative z-10 flex items-center justify-between transition-colors ${isLinkActive("/dashboard/whatsapp-agents/create")
+                      ? "text-indigo-600 bg-indigo-50"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                      }`}
+                  >
+                    <span>Create Agent</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">
+                      META
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/dashboard/whatsapp-agents/inbox"
+                    className={`w-full text-left pl-7 py-2 text-sm font-medium rounded-lg mb-1 relative z-10 block transition-colors ${isLinkActive("/dashboard/whatsapp-agents/inbox")
+                      ? "text-indigo-600 bg-indigo-50"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                      }`}
+                  >
+                    Conversations
+                  </Link>
+
+                  <Link
+                    href="/dashboard/whatsapp-agents/orders"
+                    className={`w-full text-left pl-7 py-2 text-sm font-medium rounded-lg relative z-10 block transition-colors ${isLinkActive("/dashboard/whatsapp-agents/orders")
+                      ? "text-indigo-600 bg-indigo-50"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                      }`}
+                  >
+                    Orders & Sales
+                  </Link>
+                </div>
+              )}
             </div>
 
 
