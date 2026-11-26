@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
-const MONGODB_URL = process.env.MONGODB_URL!;
+const MONGODB_URL = (process.env.MONGODB_URL || process.env.MONGODB_URI || "") as string;
 
 if (!MONGODB_URL) {
-    throw new Error("MONGODB_URL is missing in .env.local");
+    throw new Error("MONGODB_URL or MONGODB_URI is missing in environment variables");
 }
 
 let cached = global.mongoose;

@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import GithubProvider from "next-auth/providers/github";
+import AzureADProvider from "next-auth/providers/azure-ad";
 import connectDb from "./db";
 import User from "../model/user.model";
 import bcrypt from "bcryptjs";
@@ -15,7 +16,7 @@ export const authOptions: NextAuthOptions = {
                 password: { label: 'Password', type: 'password' }
             },
             async authorize(credentials) {
-                const email = credentials?.email;
+                const email = credentials?.email?.toLowerCase().trim();
                 const password = credentials?.password;
                 
                 if (!email || !password) {
@@ -31,7 +32,7 @@ export const authOptions: NextAuthOptions = {
                 }
                 
                 if (user.provider !== "credentials" && !user.password) {
-                     throw new Error(`Please log in with ${user.provider}`);
+                    throw new Error(`Please log in with ${user.provider}`);
                 }
                 
                 const isMatch = await bcrypt.compare(password, user.password);
@@ -49,35 +50,75 @@ export const authOptions: NextAuthOptions = {
             },
         }),
         GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID!,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+            clientId: process.env.GOOGLE_CLIENT_ID || "",
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+            allowDangerousEmailAccountLinking: true,
         }),
         GithubProvider({
-            clientId: process.env.GITHUB_CLIENT_ID!,
-            clientSecret: process.env.GITHUB_CLIENT_SECRET!,
-        })
+            clientId: process.env.GITHUB_CLIENT_ID || "",
+            clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
+            allowDangerousEmailAccountLinking: true,
+        }),
+        AzureADProvider({
+            id: "microsoft",
+            name: "Microsoft",
+            clientId: process.env.MICROSOFT_CLIENT_ID || process.env.AZURE_AD_CLIENT_ID || "",
+            clientSecret: process.env.MICROSOFT_CLIENT_SECRET || process.env.AZURE_AD_CLIENT_SECRET || "",
+            tenantId: process.env.MICROSOFT_TENANT_ID || process.env.AZURE_AD_TENANT_ID || "common",
+            allowDangerousEmailAccountLinking: true,
+        }),
+        AzureADProvider({
+            id: "azure-ad",
+            name: "Azure Active Directory",
+            clientId: process.env.AZURE_AD_CLIENT_ID || process.env.MICROSOFT_CLIENT_ID || "",
+            clientSecret: process.env.AZURE_AD_CLIENT_SECRET || process.env.MICROSOFT_CLIENT_SECRET || "",
+            tenantId: process.env.AZURE_AD_TENANT_ID || process.env.MICROSOFT_TENANT_ID || "common",
+            allowDangerousEmailAccountLinking: true,
+        }),
     ],
     callbacks: {
         async signIn({ account, user }) {
-            if (account?.provider === "google" || account?.provider === "github") {
+            const oauthProviders = ["google", "github", "microsoft", "azure-ad"];
+            if (account?.provider && oauthProviders.includes(account.provider)) {
                 try {
                     await connectDb();
-                    let existUser = await User.findOne({ email: user.email });
+                    const email = user.email ? user.email.toLowerCase().trim() : null;
+                    if (!email) {
+                        console.error(`OAuth error: ${account.provider} did not provide an email address.`);
+                        return false;
+                    }
+                    
+                    let existUser = await User.findOne({ email });
                     
                     if (!existUser) {
                         existUser = await User.create({
-                            name: user.name,
-                            email: user.email,
-                            image: user.image,
+                            name: user.name || email.split("@")[0],
+                            email: email,
+                            image: user.image || "",
                             provider: account.provider,
                             emailVerified: true
                         });
+                    } else {
+                        // User exists; ensure emailVerified is true when signing in with verified OAuth
+                        let updated = false;
+                        if (!existUser.emailVerified) {
+                            existUser.emailVerified = true;
+                            updated = true;
+                        }
+                        if (!existUser.image && user.image) {
+                            existUser.image = user.image;
+                            updated = true;
+                        }
+                        if (updated) {
+                            await existUser.save();
+                        }
                     }
                     
                     user.id = existUser._id.toString();
-                    user.role = existUser.role;
+                    user.role = existUser.role || "user";
                     return true;
-                } catch {
+                } catch (error) {
+                    console.error("OAuth signIn callback error:", error);
                     return false;
                 }
             }
@@ -118,7 +159,7 @@ export const authOptions: NextAuthOptions = {
         error: '/login',
         newUser: '/register'
     },
-    secret: process.env.NEXTAUTH_SECRET || process.env.NEXT_AUTH_SECRET
+    secret: process.env.NEXTAUTH_SECRET || process.env.NEXT_AUTH_SECRET || "supportpilot_jwt_default_secret_key_32_chars_min",
 };
 
 export default authOptions;
